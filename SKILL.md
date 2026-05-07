@@ -73,6 +73,7 @@ Helpers (`helpers/transcribe.py`, `helpers/render.py`, etc.) live alongside this
 
 - **`transcribe.py <video>`** — single-file Scribe call. `--num-speakers N` optional. Cached.
 - **`transcribe_batch.py <videos_dir>`** — 4-worker parallel transcription. Use for multi-take.
+- **`silence_detect.py <video>`** — ffmpeg silencedetect for audio-derived silence intervals (`<edit>/silences/<stem>.json`). Complements transcript-derived silence (word gaps) used by `pack_transcripts.py` and `timeline_view.py` — picks up silences ASR word timestamps swallow (trailing silence inside long-vowel words, onset delay, brief inter-phrase gaps). Cached. Defaults: -30dB / 0.04s.
 - **`pack_transcripts.py --edit-dir <dir>`** — `transcripts/*.json` → `takes_packed.md` (phrase-level, break on silence ≥ 0.5s).
 - **`timeline_view.py <video> <start> <end>`** — filmstrip + waveform PNG. On-demand visual drill-down. **Not a scan tool** — use it at decision points, not constantly.
 - **`render.py <edl.json> -o <out>`** — per-segment extract → concat → overlays (PTS-shifted) → subtitles LAST. `--preview` for 720p fast. `--build-subtitles` to generate master.srt inline.
